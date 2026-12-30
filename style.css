@@ -295,3 +295,7 @@ dialog img {
     aspect-ratio: 3 / 4;
   }
 }
+.photo-card span,
+#viewer-caption {
+  display: none;
+}
