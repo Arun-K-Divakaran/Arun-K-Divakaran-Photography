@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "src": "photos/IMG_3135.jpg",
+    "title": "My First Photograph"
+  },
+  {
+    "src": "photos/IMG_5313.jpg",
+    "title": "My Second Photograph"
+  },
+  {
+    "src": "photos/IMG_3543 (1).jpg",
+    "title": "My Third Photograph"
+  }
+]
