@@ -10,7 +10,7 @@ const viewerImage = document.querySelector('#viewer-image');
 const viewerCaption = document.querySelector('#viewer-caption');
 const closeButton = document.querySelector('.close');
 
-// Download button automatically created
+// Download button
 const downloadButton = document.createElement('a');
 downloadButton.className = 'download-button';
 downloadButton.textContent = '↓ Download Photo';
@@ -22,9 +22,15 @@ dialog.appendChild(downloadButton);
 let scale = 1;
 let translateX = 0;
 let translateY = 0;
+
 let pointers = new Map();
+
 let initialPinchDistance = 0;
 let initialPinchScale = 1;
+let initialPinchMidpoint = null;
+let initialTranslateX = 0;
+let initialTranslateY = 0;
+
 let lastX = 0;
 let lastY = 0;
 
@@ -76,25 +82,53 @@ function render() {
     label.textContent = photo.title || 'Untitled';
 
     button.append(img, label);
-
     button.addEventListener('click', () => openViewer(index));
 
     grid.append(button);
   });
 }
 
+// Keep the photo within the viewer area
+function clampPosition() {
+  if (scale <= 1) {
+    scale = 1;
+    translateX = 0;
+    translateY = 0;
+    return;
+  }
+
+  const maxX = Math.max(
+    0,
+    (viewerImage.offsetWidth * scale - dialog.clientWidth) / 2
+  );
+
+  const maxY = Math.max(
+    0,
+    (viewerImage.offsetHeight * scale - dialog.clientHeight) / 2
+  );
+
+  translateX = Math.min(maxX, Math.max(-maxX, translateX));
+  translateY = Math.min(maxY, Math.max(-maxY, translateY));
+}
+
+function updateZoom() {
+  clampPosition();
+
+  viewerImage.style.transform =
+    `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+}
+
 function resetZoom() {
   scale = 1;
   translateX = 0;
   translateY = 0;
+
   pointers.clear();
   initialPinchDistance = 0;
-  viewerImage.style.transform = 'translate(0px, 0px) scale(1)';
-}
+  initialPinchMidpoint = null;
 
-function updateZoom() {
   viewerImage.style.transform =
-    `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+    'translate(0px, 0px) scale(1)';
 }
 
 function openViewer(index) {
@@ -109,7 +143,8 @@ function showCurrent() {
   resetZoom();
 
   viewerImage.src = photo.src;
-  viewerImage.alt = photo.title || 'Photograph by Arun K Divakaran';
+  viewerImage.alt =
+    photo.title || 'Photograph by Arun K Divakaran';
 
   viewerCaption.textContent = photo.title || '';
 
@@ -128,7 +163,6 @@ closeButton.addEventListener('click', () => {
   resetZoom();
 });
 
-// Close when clicking outside the photo
 dialog.addEventListener('click', event => {
   if (event.target === dialog) {
     dialog.close();
@@ -136,7 +170,6 @@ dialog.addEventListener('click', event => {
   }
 });
 
-// Calculate distance between two fingers
 function getDistance(p1, p2) {
   return Math.hypot(
     p1.x - p2.x,
@@ -144,7 +177,14 @@ function getDistance(p1, p2) {
   );
 }
 
-// Touch and mouse zoom / pan
+function getMidpoint(p1, p2) {
+  return {
+    x: (p1.x + p2.x) / 2,
+    y: (p1.y + p2.y) / 2
+  };
+}
+
+// Start touch or mouse interaction
 viewerImage.addEventListener('pointerdown', event => {
   event.preventDefault();
 
@@ -165,9 +205,15 @@ viewerImage.addEventListener('pointerdown', event => {
 
     initialPinchDistance = getDistance(points[0], points[1]);
     initialPinchScale = scale;
+
+    initialPinchMidpoint = getMidpoint(points[0], points[1]);
+
+    initialTranslateX = translateX;
+    initialTranslateY = translateY;
   }
 });
 
+// Move fingers / mouse
 viewerImage.addEventListener('pointermove', event => {
   if (!pointers.has(event.pointerId)) return;
 
@@ -178,16 +224,41 @@ viewerImage.addEventListener('pointermove', event => {
 
   if (pointers.size === 2) {
     const points = [...pointers.values()];
+
     const distance = getDistance(points[0], points[1]);
+    const midpoint = getMidpoint(points[0], points[1]);
 
     if (initialPinchDistance > 0) {
-      scale = Math.min(
+      const newScale = Math.min(
         5,
         Math.max(
           1,
           initialPinchScale * distance / initialPinchDistance
         )
       );
+
+      // Calculate the untransformed image center
+      const rect = viewerImage.getBoundingClientRect();
+
+      const centerX = rect.left + rect.width / 2 - translateX;
+      const centerY = rect.top + rect.height / 2 - translateY;
+
+      const ratio = newScale / initialPinchScale;
+
+      // Keep the same image point under the moving finger midpoint
+      translateX =
+        midpoint.x - centerX -
+        ratio * (
+          initialPinchMidpoint.x - centerX - initialTranslateX
+        );
+
+      translateY =
+        midpoint.y - centerY -
+        ratio * (
+          initialPinchMidpoint.y - centerY - initialTranslateY
+        );
+
+      scale = newScale;
 
       updateZoom();
     }
@@ -204,14 +275,18 @@ viewerImage.addEventListener('pointermove', event => {
 });
 
 function removePointer(event) {
+  if (!pointers.has(event.pointerId)) return;
+
   pointers.delete(event.pointerId);
 
   if (pointers.size < 2) {
     initialPinchDistance = 0;
+    initialPinchMidpoint = null;
   }
 
   if (pointers.size === 1) {
     const remaining = [...pointers.values()][0];
+
     lastX = remaining.x;
     lastY = remaining.y;
   }
@@ -225,7 +300,9 @@ viewerImage.addEventListener('lostpointercapture', removePointer);
 viewerImage.addEventListener('wheel', event => {
   event.preventDefault();
 
-  scale = Math.min(
+  const oldScale = scale;
+
+  const newScale = Math.min(
     5,
     Math.max(
       1,
@@ -233,21 +310,40 @@ viewerImage.addEventListener('wheel', event => {
     )
   );
 
-  if (scale === 1) {
-    translateX = 0;
-    translateY = 0;
+  if (newScale === 1) {
+    resetZoom();
+    return;
   }
+
+  const rect = viewerImage.getBoundingClientRect();
+
+  const centerX = rect.left + rect.width / 2 - translateX;
+  const centerY = rect.top + rect.height / 2 - translateY;
+
+  const ratio = newScale / oldScale;
+
+  translateX =
+    event.clientX - centerX -
+    ratio * (event.clientX - centerX - translateX);
+
+  translateY =
+    event.clientY - centerY -
+    ratio * (event.clientY - centerY - translateY);
+
+  scale = newScale;
 
   updateZoom();
 
 }, { passive: false });
 
-// Double click to zoom on laptop
+// Double click zoom
 viewerImage.addEventListener('dblclick', () => {
   if (scale > 1) {
     resetZoom();
   } else {
     scale = 2;
+    translateX = 0;
+    translateY = 0;
     updateZoom();
   }
 });
