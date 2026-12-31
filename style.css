@@ -169,10 +169,7 @@ body {
 }
 
 .photo-card span {
-  display: block;
-  padding: 12px 14px;
-  font-size: 12px;
-  color: #ddd;
+  display: none;
 }
 
 .empty {
@@ -205,8 +202,9 @@ dialog:not([open]) {
 }
 
 dialog[open] {
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 dialog {
@@ -220,7 +218,7 @@ dialog {
   max-height: none;
   border: 0;
   border-radius: 0;
-  padding: 55px 65px 30px;
+  padding: 60px 15px 85px;
   overflow: hidden;
   background: #000;
   color: white;
@@ -238,60 +236,70 @@ dialog img {
   height: auto;
   object-fit: contain;
   margin: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  transform-origin: center center;
+  cursor: zoom-in;
 }
 
-.close,
-.prev,
-.next {
+.close {
   position: absolute;
-  z-index: 2;
+  z-index: 5;
+  top: 15px;
+  right: 18px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
   background: #222;
   color: white;
   border: 0;
+  font-size: 30px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.close {
-  top: 15px;
-  right: 18px;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  font-size: 30px;
-}
-
-.prev,
-.next {
-  top: 50%;
-  transform: translateY(-50%);
-  width: 44px;
-  height: 52px;
-  border-radius: 6px;
-  font-size: 32px;
-}
-
-.prev {
-  left: 12px;
-}
-
-.next {
-  right: 12px;
-}
-
-.close:hover,
-.prev:hover,
-.next:hover {
+.close:hover {
   background: #444;
 }
 
-#viewer-caption {
-  display: none;
+/* Hide previous and next navigation */
+
+.prev,
+.next {
+  display: none !important;
 }
 
-.photo-card span {
+/* DOWNLOAD BUTTON */
+
+.download-button {
+  position: absolute;
+  z-index: 5;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 25px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: #171717;
+  color: #f3f0eb;
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.download-button:hover {
+  background: var(--accent);
+  color: #000;
+}
+
+#viewer-caption {
   display: none;
 }
 
@@ -313,11 +321,6 @@ dialog img {
     gap: 9px;
   }
 
-  .photo-card span {
-    padding: 9px;
-    font-size: 11px;
-  }
-
   .section-heading {
     align-items: start;
     gap: 10px;
@@ -332,7 +335,7 @@ dialog img {
   }
 
   dialog {
-    padding: 55px 48px 25px;
+    padding: 55px 10px 80px;
   }
 
   .close {
@@ -340,12 +343,8 @@ dialog img {
     right: 10px;
   }
 
-  .prev {
-    left: 5px;
-  }
-
-  .next {
-    right: 5px;
+  .download-button {
+    bottom: 18px;
   }
 }
 
@@ -359,13 +358,6 @@ dialog img {
   }
 
   dialog {
-    padding: 55px 42px 25px;
-  }
-
-  .prev,
-  .next {
-    width: 34px;
-    height: 46px;
-    font-size: 26px;
+    padding: 55px 8px 80px;
   }
 }
