@@ -1,31 +1,100 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Photography portfolio of Arun K Divakaran.">
   <title>Arun K Divakaran | Photography</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
   <header class="site-header">
-    <a class="brand" href="#top">ARUN K DIVAKARAN<span>PHOTOGRAPHY</span></a>
-    <nav><a href="#gallery">Gallery</a><a href="#about">About</a></nav>
+    <a class="brand" href="#top">
+      ARUN K DIVAKARAN
+      <span>PHOTOGRAPHY</span>
+    </a>
+
+    <nav>
+      <a href="#gallery">Gallery</a>
+      <a href="#about">About</a>
+    </nav>
   </header>
+
   <main id="top">
+
     <section class="hero">
       <p class="eyebrow">PHOTOGRAPHY PORTFOLIO</p>
       <h1>Real Moments</h1>
-      <a class="cta" href="#gallery">EXPLORE PHOTOGRAPHS <span>↓</span></a>
+      <a class="cta" href="#gallery">
+        EXPLORE PHOTOGRAPHS <span>↓</span>
+      </a>
     </section>
+
     <section class="gallery-section" id="gallery">
-      <div class="section-heading"><div><p class="eyebrow">SELECTED WORK</p><h2>Photo Gallery</h2></div><p id="photo-count">Loading photographs…</p></div>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">SELECTED WORK</p>
+          <h2>Photo Gallery</h2>
+        </div>
+
+        <p id="photo-count">Loading photographs…</p>
+      </div>
+
       <div id="gallery-grid" class="gallery-grid" aria-live="polite"></div>
-      <p id="empty-state" class="empty" hidden>No photographs have been added yet. Check back soon.</p>
+
+      <p id="empty-state" class="empty" hidden>
+        No photographs have been added yet. Check back soon.
+      </p>
     </section>
-    <section class="about" id="about"><p class="eyebrow">BEHIND THE CAMERA</p><h2>Arun K Divakaran</h2><p>Thank you for taking the time to explore my work.</p></section>
+
+    <section class="about" id="about">
+      <p class="eyebrow">BEHIND THE CAMERA</p>
+      <h2>Arun K Divakaran</h2>
+      <p>Thank you for taking the time to explore my work.</p>
+    </section>
+
   </main>
-  <footer>© <span id="year"></span> Arun K Divakaran · Photography</footer>
-  <dialog id="viewer"><button class="close" aria-label="Close">×</button><button class="prev" aria-label="Previous photo">‹</button><img id="viewer-image" alt=""><button class="next" aria-label="Next photo">›</button><p id="viewer-caption"></p></dialog>
+
+  <footer class="site-footer">
+
+    <div class="footer-contact">
+
+      <a href="https://www.instagram.com/arun_k_divakaran/"
+         target="_blank"
+         rel="noopener noreferrer">
+        Instagram
+      </a>
+
+      <a href="https://wa.me/919496972023"
+         target="_blank"
+         rel="noopener noreferrer">
+        WhatsApp
+      </a>
+
+      <a href="mailto:arunkdivakaran01@gmail.com">
+        Email
+      </a>
+
+    </div>
+
+    <p>
+      © <span id="year"></span> Arun K Divakaran · Photography
+    </p>
+
+  </footer>
+
+  <dialog id="viewer">
+    <button class="close" aria-label="Close">×</button>
+    <button class="prev" aria-label="Previous photo">‹</button>
+    <img id="viewer-image" alt="">
+    <button class="next" aria-label="Next photo">›</button>
+    <p id="viewer-caption"></p>
+  </dialog>
+
   <script src="app.js"></script>
+
 </body>
 </html>
