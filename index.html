@@ -7,6 +7,24 @@
   <meta name="description" content="Photography portfolio of Arun K Divakaran.">
   <title>Arun K Divakaran | Photography</title>
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    .section-heading h2 {
+      font-size: clamp(13px, 4.2vw, 30px);
+      line-height: 1.3;
+      white-space: nowrap;
+      letter-spacing: -0.4px;
+      margin: 0;
+    }
+
+    #photo-count {
+      display: none;
+    }
+
+    .section-heading {
+      min-width: 0;
+    }
+  </style>
 </head>
 
 <body>
@@ -16,6 +34,7 @@
       ARUN K DIVAKARAN
       <span>PHOTOGRAPHY</span>
     </a>
+
     <nav>
       <a href="#about">About</a>
     </nav>
@@ -23,16 +42,19 @@
 
   <main id="top">
 
+    <!-- Photo Gallery -->
     <section class="gallery-section" id="gallery">
 
       <div class="section-heading">
         <div>
-          <h2 style="white-space:nowrap;">
-            Welcome to a Visual Journey.
-          </h2>
+          <h2>Welcome to a Visual Journey.</h2>
         </div>
+
+        <!-- Kept for app.js functionality, but hidden -->
+        <p id="photo-count" hidden>Loading photographs…</p>
       </div>
 
+      <!-- Photographs will load here -->
       <div id="gallery-grid" class="gallery-grid" aria-live="polite"></div>
 
       <p id="empty-state" class="empty" hidden>
@@ -41,6 +63,7 @@
 
     </section>
 
+    <!-- About Section -->
     <section class="about" id="about">
       <p class="eyebrow">BEHIND THE CAMERA</p>
       <h2>Arun K Divakaran</h2>
@@ -96,6 +119,7 @@
               <stop offset="100%" stop-color="#833AB4"/>
             </linearGradient>
           </defs>
+
           <rect x="2" y="2" width="20" height="20" rx="6"
                 fill="none" stroke="url(#instagram-gradient)"
                 stroke-width="2"/>
@@ -125,8 +149,10 @@
 
         <svg width="22" height="22" viewBox="0 0 24 24"
              aria-hidden="true">
+
           <path fill="#25D366"
             d="M12 2a9.9 9.9 0 0 0-8.55 14.9L2 22l5.25-1.38A10 10 0 1 0 12 2Z"/>
+
           <path fill="#fff"
             d="M16.7 14.3c-.25-.13-1.5-.74-1.73-.82-.23-.08-.4-.13-.57.13-.17.25-.65.82-.8.99-.15.17-.3.19-.55.06-.25-.13-1.07-.4-2.04-1.27-.75-.67-1.26-1.5-1.4-1.75-.14-.25-.02-.39.11-.52.11-.11.25-.3.37-.44.12-.15.16-.25.24-.42.08-.17.04-.31-.02-.44-.06-.13-.57-1.38-.78-1.89-.2-.5-.4-.43-.56-.44h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.43 1.02 2.6c.13.17 1.77 2.7 4.3 3.79.6.26 1.07.42 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.5-.61 1.71-1.2.21-.59.21-1.1.15-1.2-.06-.1-.23-.16-.48-.29Z"/>
         </svg>
@@ -148,10 +174,13 @@
 
         <svg width="22" height="22" viewBox="0 0 24 24"
              aria-hidden="true">
+
           <path fill="#EA4335"
             d="M3 5.5A2.5 2.5 0 0 1 5.5 3h13A2.5 2.5 0 0 1 21 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5Z"/>
+
           <path fill="#fff"
             d="M5 7.2 12 12l7-4.8v-1L12 11 5 6.2Z"/>
+
           <path fill="#fff"
             d="M5 8v9.5c0 .28.22.5.5.5h13c.28 0 .5-.22.5-.5V8l-7 4.8Z"/>
         </svg>
@@ -167,6 +196,7 @@
 
   </footer>
 
+  <!-- Photo Viewer -->
   <dialog id="viewer">
     <button class="close" aria-label="Close">×</button>
     <button class="prev" aria-label="Previous photo">‹</button>
